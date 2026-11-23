@@ -14,12 +14,12 @@ export class EmissaojaApi implements ICredentialType {
 
 	icon: Icon = { light: 'file:../icons/emissaoja.svg', dark: 'file:../icons/emissaoja.dark.svg' };
 
-	documentationUrl = 'https://emissaoja.com.br/docs/';
+	documentationUrl = 'https://emissaoja.com.br/docs/?origem=lib-n8n&utm_source=n8n&utm_medium=plugin&utm_campaign=docs';
 
 	properties: INodeProperties[] = [
 		{
 			displayName:
-				'Create the key in the emissaoja app under Conta → API (it is shown only once). Production keys start with ej_live_. Sandbox keys start with ej_test_ and only work in the sandbox. No account yet? Sign up at <a href="https://emissaoja.com.br/?origem=lib-n8n" target="_blank">emissaoja.com.br</a>.',
+				'Create the key in the emissaoja app under Conta → API (it is shown only once). Production keys start with ej_live_. Sandbox keys start with ej_test_ and only work in the sandbox. No account yet? Sign up at <a href="https://emissaoja.com.br/?origem=lib-n8n&utm_source=n8n&utm_medium=plugin&utm_campaign=home" target="_blank">emissaoja.com.br</a>.',
 			name: 'notice',
 			type: 'notice',
 			default: '',

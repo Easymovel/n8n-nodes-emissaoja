@@ -13,7 +13,7 @@ export const BASE_URL = 'https://emissaoja.com.br';
 export const VERSION = '0.1.0';
 export const USER_AGENT = `emissaoja-n8n/${VERSION}`;
 export const CREDENTIAL_NAME = 'emissaojaApi';
-export const PLANS_URL = 'https://emissaoja.com.br/#precos';
+export const PLANS_URL = 'https://emissaoja.com.br/?origem=lib-n8n&utm_source=n8n&utm_medium=erro&utm_campaign=precos#precos';
 
 const TIMEOUT_MS = 30000;
 const MAX_TEXT_ERROR = 200;
@@ -43,7 +43,7 @@ const HINTS: Record<string, string> = {
 	sem_empresa:
 		'Connect the company (CNPJ and Emissor Nacional password) in the emissaoja app before using the API.',
 	aceite_pendente:
-		'Accept the terms in the emissaoja app (https://emissaoja.com.br/app) and try again.',
+		'Accept the terms in the emissaoja app (https://emissaoja.com.br/app?origem=lib-n8n&utm_source=n8n&utm_medium=erro&utm_campaign=app) and try again.',
 	acesso_restrito: 'This account does not have API access yet. Contact suporte@emissaoja.com.br.',
 	limite_notas: `The monthly invoice limit of your plan was reached (refused invoices do not count). See the plans at ${PLANS_URL}.`,
 	nota_bloqueada:

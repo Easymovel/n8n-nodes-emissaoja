@@ -5,7 +5,7 @@
 
 [English summary below](#in-english)
 
-Community node oficial do [emissaoja](https://emissaoja.com.br) para o [n8n](https://n8n.io): **emita NFS-e (nota
+Community node oficial do [emissaoja](https://emissaoja.com.br/?origem=lib-n8n&utm_source=n8n&utm_medium=readme&utm_campaign=home) para o [n8n](https://n8n.io): **emita NFS-e (nota
 fiscal de serviço eletrônica) no Emissor Nacional sem certificado digital**, só com o CNPJ e a senha do portal, para
 **MEI e empresas do Simples Nacional**. Cadastre tomadores, emita a nota, acompanhe até a autorização e baixe o
 **PDF (DANFSe)** e o **XML** dentro dos seus workflows, ou deixe um **AI Agent** consultar notas e clientes.
@@ -47,8 +47,8 @@ npm install n8n-nodes-emissaoja
 
 ## Credencial
 
-1. Entre no app com a sua conta Google em <https://emissaoja.com.br/app> e aceite os termos. Ainda não tem conta?
-   [Cadastre-se](https://emissaoja.com.br/?origem=lib-n8n).
+1. Entre no app com a sua conta Google em <https://emissaoja.com.br/app?origem=lib-n8n&utm_source=n8n&utm_medium=readme&utm_campaign=app> e aceite os termos. Ainda não tem conta?
+   [Cadastre-se](https://emissaoja.com.br/?origem=lib-n8n&utm_source=n8n&utm_medium=readme&utm_campaign=home).
 2. Conecte a empresa no app com o CNPJ e a senha do Emissor Nacional.
 3. Em **Conta → API**, crie uma chave. Ela aparece uma vez (prefixo `ej_live_`): guarde como senha.
 4. No n8n, crie uma credencial **Emissaoja API**: cole a chave em **API Key** e escolha o **Environment**:
@@ -198,7 +198,7 @@ Com **Return All**, o node segue o cursor da API até o fim.
 Para rotas que este node não cobre, como `POST /v1/emissoes/{id}/conferir` ou `GET /v1/catalogo/servicos`, use o node
 **HTTP Request** com a credencial **Emissaoja API** (Authentication > Predefined Credential Type) ou com uma credencial
 **Header Auth** (`Authorization: Bearer ej_live_...`), que também fica criptografada. Veja a
-[referência completa](https://emissaoja.com.br/docs/).
+[referência completa](https://emissaoja.com.br/docs/?origem=lib-n8n&utm_source=n8n&utm_medium=readme&utm_campaign=docs).
 
 ## Exemplo de workflow
 
@@ -234,7 +234,7 @@ você desviar com um **If** em `{{ $json.code }}`:
 | `chave_invalida` (401) | Confira a chave e o Environment da credencial: `ej_live_` só em Production, `ej_test_` só no Sandbox |
 | `sem_empresa`, `aceite_pendente` (409) | Conecte a empresa e aceite os termos no app |
 | `nota_bloqueada` (422) | Resolva os itens de `bloqueios` (a maioria no app) e emita de novo com a mesma referência |
-| `limite_notas` (402) | Limite do plano no mês. Veja os [planos](https://emissaoja.com.br/#precos) |
+| `limite_notas` (402) | Limite do plano no mês. Veja os [planos](https://emissaoja.com.br/?origem=lib-n8n&utm_source=n8n&utm_medium=readme&utm_campaign=precos#precos) |
 | `possivel_duplicada` (409) | Nota igual hoje. Se for mesmo outra, use Options > Allow Repeat Of com `nota_igual_recente.pedido_id` |
 | `emissao_repetida_recente` (409) | Mesma nota há menos de 2 minutos. Se for mesmo outra, ligue Options > Confirm Repeat |
 | `incerta_pendente` (409) | Há uma nota igual em conferência. Não emita de novo; acompanhe no app |
@@ -290,7 +290,7 @@ Para assistentes fora do n8n, o emissaoja também é um servidor MCP: <https://e
   Acima disso a API responde `429 rate_limited` com `Retry-After`. Para planilhas grandes, use **Loop Over Items**
   em lotes de 10 com um **Wait** de 60 segundos.
 - Plano Grátis: 1 nota por mês. A nota conta quando o Emissor Nacional aceita o pedido; recusada não conta. Veja os
-  [planos](https://emissaoja.com.br/#precos).
+  [planos](https://emissaoja.com.br/?origem=lib-n8n&utm_source=n8n&utm_medium=readme&utm_campaign=precos#precos).
 - Webhooks ainda não existem: acompanhe com **Wait for Authorization** ou **Get Issuance Status**.
 
 ## Perguntas frequentes
@@ -304,7 +304,7 @@ não incidência; isenção, imunidade e exportação ficam fora.
 grátis, e nada vai ao fisco. Use uma chave `ej_test_` e o Environment **Sandbox**.
 
 **Quanto custa?** O node é gratuito (MIT). O emissaoja tem plano Grátis com 1 nota por mês e
-[planos pagos](https://emissaoja.com.br/#precos).
+[planos pagos](https://emissaoja.com.br/?origem=lib-n8n&utm_source=n8n&utm_medium=readme&utm_campaign=precos#precos).
 
 **Tem webhook?** Ainda não. Use **Wait for Authorization**, que respeita `proxima_consulta_ms`.
 
@@ -331,8 +331,8 @@ A publicação no npm é feita pelo GitHub Actions ([`publish.yml`](.github/work
 
 ## Links
 
-- Site: <https://emissaoja.com.br> · Cadastro: <https://emissaoja.com.br/?origem=lib-n8n>
-- Documentação: <https://emissaoja.com.br/docs/> · Markdown: <https://emissaoja.com.br/docs.md>
+- Site: <https://emissaoja.com.br/?origem=lib-n8n&utm_source=n8n&utm_medium=readme&utm_campaign=home> · Cadastro: <https://emissaoja.com.br/?origem=lib-n8n&utm_source=n8n&utm_medium=readme&utm_campaign=home>
+- Documentação: <https://emissaoja.com.br/docs/?origem=lib-n8n&utm_source=n8n&utm_medium=readme&utm_campaign=docs> · Markdown: <https://emissaoja.com.br/docs.md>
 - OpenAPI 3.1: <https://emissaoja.com.br/v1/openapi.json> · Para IAs: <https://emissaoja.com.br/llms.txt>
 - MCP: <https://emissaoja.com.br/mcp> · Status: <https://emissaoja.com.br/v1/status>
 - Outras bibliotecas oficiais: npm [`emissaoja`](https://www.npmjs.com/package/emissaoja) ·
@@ -353,7 +353,7 @@ A publicação no npm é feita pelo GitHub Actions ([`publish.yml`](.github/work
 
 ## In English
 
-**n8n-nodes-emissaoja** is the official [n8n](https://n8n.io) community node for [emissaoja](https://emissaoja.com.br),
+**n8n-nodes-emissaoja** is the official [n8n](https://n8n.io) community node for [emissaoja](https://emissaoja.com.br/?origem=lib-n8n&utm_source=n8n&utm_medium=readme&utm_campaign=home),
 an API that issues **NFS-e** (Brazilian electronic service invoices) in the national Emissor Nacional **without a
 digital certificate**, using the company's CNPJ and portal password, for **MEI and Simples Nacional** companies.
 
@@ -365,7 +365,7 @@ digital certificate**, using the company's CNPJ and portal password, for **MEI a
 - **Issue** sends your **Reference** as the `Idempotency-Key` header, so repeating it never issues twice; the node
   never retries on its own. API errors keep the API `code` in the message and the `bloqueios` in the description.
 - Usable as an **AI Agent** tool. Example workflow: [`examples/emitir-nfse-planilha.json`](examples/emitir-nfse-planilha.json).
-  Docs: <https://emissaoja.com.br/docs/> · Sign up: <https://emissaoja.com.br/?origem=lib-n8n>
+  Docs: <https://emissaoja.com.br/docs/?origem=lib-n8n&utm_source=n8n&utm_medium=readme&utm_campaign=docs> · Sign up: <https://emissaoja.com.br/?origem=lib-n8n&utm_source=n8n&utm_medium=readme&utm_campaign=home>
 
 emissaoja is a private service, not affiliated with Receita Federal or the Emissor Nacional.
 
