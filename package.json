@@ -3,7 +3,7 @@
   "version": "0.1.0",
   "description": "Emitir NFS-e no n8n pelo Emissor Nacional, sem certificado digital, para MEI e Simples Nacional: tomadores, notas, PDF e XML. Brazilian NFS-e (service invoice) node for n8n.",
   "license": "MIT",
-  "homepage": "https://emissaoja.com.br",
+  "homepage": "https://emissaoja.com.br/?origem=lib-n8n&utm_source=n8n&utm_medium=pacote&utm_campaign=home",
   "keywords": [
     "n8n-community-node-package",
     "n8n",
@@ -29,7 +29,7 @@
   "author": {
     "name": "BINOBO LTDA",
     "email": "suporte@emissaoja.com.br",
-    "url": "https://emissaoja.com.br"
+    "url": "https://emissaoja.com.br/?origem=lib-n8n&utm_source=n8n&utm_medium=pacote&utm_campaign=home"
   },
   "repository": {
     "type": "git",

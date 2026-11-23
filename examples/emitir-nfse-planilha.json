@@ -3,7 +3,7 @@
   "nodes": [
     {
       "parameters": {
-        "content": "## Emitir NFS-e a partir de uma planilha\n\nUma NFS-e por linha da planilha, no Emissor Nacional, sem certificado digital.\n\n1. **Planilha**: escolha a sua planilha do Google com as colunas `documento` (CNPJ ou CPF do cliente), `valor` (ex.: 1500.00) e `descricao`. Para cliente com CPF, inclua também a coluna `nome`.\n2. Nos nodes do emissaoja, escolha a sua credencial **Emissaoja API**. Comece pelo ambiente **Sandbox** (chave `ej_test_`): nada vai ao fisco. Empresa de exemplo do sandbox: CNPJ 11111111000191; cliente de exemplo: 12345678000195.\n3. Clique em **Execute workflow**.\n\nConta e chave de API: https://emissaoja.com.br/?origem=lib-n8n",
+        "content": "## Emitir NFS-e a partir de uma planilha\n\nUma NFS-e por linha da planilha, no Emissor Nacional, sem certificado digital.\n\n1. **Planilha**: escolha a sua planilha do Google com as colunas `documento` (CNPJ ou CPF do cliente), `valor` (ex.: 1500.00) e `descricao`. Para cliente com CPF, inclua também a coluna `nome`.\n2. Nos nodes do emissaoja, escolha a sua credencial **Emissaoja API**. Comece pelo ambiente **Sandbox** (chave `ej_test_`): nada vai ao fisco. Empresa de exemplo do sandbox: CNPJ 11111111000191; cliente de exemplo: 12345678000195.\n3. Clique em **Execute workflow**.\n\nConta e chave de API: https://emissaoja.com.br/?origem=lib-n8n&utm_source=n8n&utm_medium=plugin&utm_campaign=home",
         "height": 380,
         "width": 660,
         "color": 4
